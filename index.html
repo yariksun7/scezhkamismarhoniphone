@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Сцежкамі Смаргоні</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+.big-image{
+    max-height:600px !important;
+}
+*{
+    box-sizing:border-box;
+}
+
+body{
+    transform: scale(0.80);
+    transform-origin: top center;
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    color:#3e2a1d;
+
+    /* основной фон + орнамент */
+    background:
+        linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)),
+        url('https://upload.wikimedia.org/wikipedia/commons/3/3b/Belarusian_ornament_pattern.svg'),
+        url('https://images.unsplash.com/photo-1516542076529-1ea3854896f2?q=80&w=1400&auto=format&fit=crop');
+
+    background-size: auto, 300px, cover;
+    background-repeat: repeat, repeat, no-repeat;
+    background-attachment: fixed;
+}
+
+/* контейнер */
+.container{
+    width:95%;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+/* экраны */
+.screen{
+    display:none;
+    animation:fade .5s ease;
+}
+
+.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(12px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* заголовок */
+h1{
+    text-align:center;
+    font-size:60px;
+    margin-top:30px;
+    color:#7a1f1f;
+    letter-spacing:2px;
+    text-shadow:0 2px 0 rgba(0,0,0,0.1);
+}
+
+/* стартовый блок */
+.intro{
+    margin-top:25px;
+    font-size:22px;
+    line-height:1.8;
+
+    background:rgba(255,255,255,0.85);
+    border:3px solid #c9a36a;
+    border-radius:20px;
+
+    padding:25px;
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* девиз */
+.motto{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.motto-left{
+    font-size:28px;
+    font-weight:bold;
+    color:#7a1f1f;
+}
+
+.motto-right{
+    font-size:42px;
+    font-weight:bold;
+    color:#3a2416;
+}
+
+/* инфо */
+.info{
+    text-align:center;
+    margin-top:35px;
+    font-size:22px;
+}
+
+/* кнопки */
+.start-btn,
+.submit-btn{
+    margin-top:30px;
+    background:#b31226;  /* яркий красный */
+    color:white;
+    border:none;
+    padding:16px 35px;
+    font-size:22px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.25s;
+    box-shadow:0 6px 15px rgba(0,0,0,0.18);
+}
+
+.submit-btn:hover{
+    background:#c15a4b;
+    transform:translateY(-2px) scale(1.04);
+}
+
+.next-btn{
+    margin-top:20px;
+    background:#b31226; /* оставь свой цвет как есть */
+    color:white;
+    border:none;
+    padding:16px 35px;
+    font-size:22px;
+    border-radius:15px;
+    cursor:pointer;
+
+    transition:.2s ease;
+    box-shadow:0 6px 15px rgba(0,0,0,0.12);
+
+    outline:none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* hover — без изменения цвета вообще */
+.next-btn:hover{
+    transform:translateY(-2px) scale(1.03);
+}
+
+/* убираем браузерные эффекты (вот это убирает "белый всплеск") */
+.next-btn:focus,
+.next-btn:active{
+    background:#7a5a55;
+    outline:none;
+}
+
+.start-btn:hover,
+.submit-btn:hover,
+.next-btn:hover{
+    background:#a52a2a;
+    transform:scale(1.05);
+}
+
+/* карточка вопроса */
+.question-card{
+    background:rgba(255,255,255,0.92);
+    margin-top:25px;
+    border-radius:25px;
+    border:3px solid #c9a36a;
+
+    padding:24px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.12),
+        inset 0 0 20px rgba(201,163,106,0.15);
+}
+
+/* текст вопроса */
+.question-title{
+    font-size:30px;
+    line-height:1.5;
+    margin-bottom:20px;
+}
+
+/* картинка */
+.question-image{
+    width:100%;
+    max-height:420px;
+    object-fit:cover;
+    border-radius:18px;
+    border:2px solid #c9a36a;
+}
+
+/* ответы */
+.answers-container{
+    margin-top:25px;
+}
+
+.answer-option{
+    font-family:'Montserrat', sans-serif;
+    width:100%;
+    display:block;
+    margin-bottom:12px;
+
+    padding:15px;
+    font-size:18px;
+    margin-bottom:10px;
+    border-radius:14px;
+
+    border:2px solid #c9a36a;
+    background:#fff8ef;
+
+    cursor:pointer;
+    transition:.2s;
+    font-size:18px;
+    text-align:left;
+}
+
+.answer-option{
+    transition: all 0.25s ease;
+}
+
+.answer-option:hover{
+    background:#e8cf9f;   /* темнее */
+    transform: translateX(-6px); /* движение влево */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+.answer-option.selected{
+    background:#7a1f1f;
+    color:white;
+}
+
+/* сообщения */
+.message{
+    margin-top:15px;
+    font-size:20px;
+    font-weight:bold;
+    color:#a52a2a;
+}
+
+.hint{
+    margin-top:15px;
+    background:#f3e2c6;
+    padding:12px;
+    border-radius:12px;
+    font-size:18px;
+}
+
+/* прогресс */
+.progress{
+    margin-top:10px;
+    text-align:right;
+    font-size:18px;
+    color:#7a1f1f;
+}
+
+/* финал */
+.final{
+    margin-top:80px;
+    background:rgba(255,255,255,0.92);
+    border:3px solid #c9a36a;
+    border-radius:25px;
+
+    padding:40px;
+    font-size:30px;
+    line-height:1.8;
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* адаптация */
+@media(max-width:700px){
+    h1{font-size:40px;}
+    .motto-right{font-size:30px;}
+    .question-title{font-size:22px;}
+}
+@media (max-width: 700px) {
+
+    /* уменьшаем карточку */
+    .question-card {
+        padding: 15px;
+    }
+
+    /* текст вопроса */
+    .question-title {
+        font-size: 20px;
+    }
+
+    /* ответы компактнее */
+    .answer-option {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    /* кнопки */
+    .submit-btn,
+    .start-btn,
+    .next-btn {
+        font-size: 18px;
+        padding: 12px 18px;
+    }
+
+    /* картинки не занимают весь экран */
+    .question-image {
+        max-height: 220px;
+        object-fit: contain;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- START SCREEN -->
+
+    <div id="startScreen" class="screen active">
+
+        <h1>Сцежкамі Смаргоні</h1>
+
+        <div class="intro">
+            Па горадзе, у якім жывеш, рэдка ужываецца прайсціся ў якасці
+            зацікаўленнага турыста. Прапаноўваем вам прайсціся пад руку
+            з гісторыяй па вуліцах нашага горада. Выконвай заданні,
+            рабі фотаздымкі, а галоўнае — даведвайся пра новае і ты
+            зразумееш, што самае цікавае побач
+        </div>
+
+        <div class="motto">
+            <div class="motto-left">Толькі наперад!</div>
+            <div class="motto-right">Дарогі назад няма</div>
+        </div>
+
+        <div class="info">
+            <b>Што спатрэбіцца:</b><br>
+            тэлефон з інтэрнэтам,<br>
+            Яндэкс-карта, час
+        </div>
+
+        <div class="center">
+            <button class="start-btn" onclick="startQuest()">
+                Пачаць!
+            </button>
+        </div>
+
+    </div>
+
+    <!-- QUEST -->
+
+    <div id="questScreen" class="screen">
+
+        <div class="progress" id="progress"></div>
+
+        <div class="question-card">
+
+            <div class="question-title" id="questionText"></div>
+
+            <img id="questionImage" class="question-image" src="" alt="">
+
+            <div class="answers-container" id="answersContainer"></div>
+
+            <div class="center">
+                <button class="submit-btn" id="submitBtn" onclick="checkAnswer()">
+                    Адказаць
+                </button>
+            </div>
+
+            <div class="message" id="message"></div>
+
+            <div class="hint" id="hint" style="display:none;"></div>
+
+        </div>
+
+    </div>
+
+    <!-- FINAL -->
+
+    <div id="finalScreen" class="screen">
+
+        <div class="final">
+
+            Вось і закончылася наша падарожжа.<br><br>
+
+            Вы прайшлі вуліцамі Смаргоні,
+            звярнулі ўвагу на будынкі,
+            помнікі, мемарыяльныя дошкі.<br><br>
+
+            Хочацца, каб тыя, хто ходзіць
+            па гэтых вуліцах, чыталі,
+            цікавіліся, ведалі.<br><br>
+
+            Каб адчувалі сябе сваімі
+            на сваёй зямлі.
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"1. Чым незвычайная была вуліца Вакзальная?",
+image:"https://avatars.mds.yandex.net/i?id=d99ee7e6750621eb395e980d5c612937_l-5179998-images-thumbs&n=13",
+correct:"няма дамоў",
+options:[
+"Няма дамоў",
+"Там быў лес",
+"Не было вакзала",
+"Там жылі вайскоўцы",
+"Вуліца была закрытая",
+"Не было людзей"
+],
+hint:"На гэтай вуліцы не было жылых будынкаў."
+},
+
+{
+question:"2. Зрабіце фотаздымкі двухпавярховых дамоў лясгаса",
+image:"lya.png",
+buttonOnly:true
+},
+
+{
+question:"3. Якія тавары можна набыць у краме?",
+image:"lsit2.png",
+correct:"будаўнічыя",
+options:[
+"Кнігі",
+"Цацкі",
+"Будаўнічыя",
+"Кветкі",
+"Адзенне",
+"Прадукты"
+],
+hint:"Тавары для рамонту."
+},
+
+{
+question:"4. У 2022 г. сярэдняя школа адзначыла свой 70-гадовы юбілей. Калі была заснавана школа?",
+image:"https://avatars.mds.yandex.net/get-altay/2006845/2a0000016eb2249d5ffd3779ea45b59511b4/orig",
+correct:"1952",
+options:[
+"1945",
+"1952",
+"1960",
+"1980",
+"1939",
+"1975"
+],
+hint:"Школа адкрылася ў сярэдзіне XX стагоддзя."
+},
+
+{
+question:"5. На супрацьлеглым баку – будынак гасцініцы, на будынку мемарыяльная дошка. Якія падзеі адбываліся ў Смаргоні больш за 120 гадоў таму?",
+image:"https://smorgon-hotel.by/web/images/slider/2/2-20181108171337-2.jpg",
+correct:"рэвалюцыя 1905-1907гг",
+options:[
+"Рэвалюцыя 1905-1907гг",
+"Вайна 1812 года",
+"Паўстанне",
+"Адкрыццё школы",
+"Фестываль",
+"Будаўніцтва маста"
+],
+hint:"Гэта звязана з рэвалюцыйнымі падзеямі."
+},
+
+{
+question:"6. Якім трагічным падзеям Вялікай Айчыннай вайны прысвечана мемарыяльная дошка на будынку былой кнігарні?",
+image:"https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop",
+correct:"ахвярам смаргонскага гета",
+options:[
+"Героям вайны",
+"Вызваліцелям",
+"Ахвярам смаргонскага гета",
+"Партызанам",
+"Настаўнікам",
+"Паэтам"
+],
+hint:"Падзея звязана з гета."
+},
+
+{
+question:"7. Мы на скрыжаванні вуліц Савецкая, імя Леніна, імя Гагарына, вуліцы Танкістаў. Як называліся гэтыя вуліцы раней?",
+image:"samrhh.png",
+correct:"Савецкая - Віленская, Леніна - Мінская, Гагарына - Крэўская, Танкістаў - Скамарохавая, Мядзведская",
+options:[
+"Савецкая - Віленская, Леніна - Мінская, Гагарына - Крэўская, Танкістаў - Скамарохавая, Мядзведская",
+"Савецкая - Мінская, Леніна - Крэўская, Гагарына - Віленская, Танкістаў - Скамарохавая, Мядзведская",
+"Савецкая - Цэнтральная, Леніна - Мірная, Гагарына - Паўднёвая, Танкістаў - Паўночная",
+"Савецкая - Мірная, Леніна - Заходняя, Гагарына - Скамарохавая, Мядзведская, Танкістаў - Крэўская"
+],
+hint:"У адказе 5 старых назваў."
+},
+
+{
+question:"8. На мемарыяльнай дошцы – імёны вызваліцеляў Смаргоні. Назавіце імя генерала танкавай арміі, Героя Савецкага Саюза, у гонар якога названа вуліца ў нашым горадзе.",
+image:"https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop",
+correct:"А.А. Асланаў",
+options:[
+"Г.К. Жукаў",
+"К.К. Ракасоўскі",
+"А.В. Сувораў",
+"А.А. Асланаў",
+"Ф.І. Кузняцоў",
+"С.М. Будзёны"
+],
+hint:"Тры А."
+},
+
+{
+question:"9. Звярніце ўвагу на брацкую магілу савецкіх воінаў у нашым горадзе. Схіліце галовы ў памяць аб загінуўшых у гады Вялікай Айчыннай вайны.",
+image:"br.png",
+buttonOnly:true
+}<!-- ДОБАВЬ ЭТИ ВОПРОСЫ СРАЗУ ПОСЛЕ 9 ВОПРОСА В МАССИВ questions -->
+
+,
+{
+question:"10. Колькі гадоў Смаргоні? Падказка побач",
+image:"1523.png",
+correct:"523 гады",
+options:[
+"685 гадоў",
+"959 гадоў",
+"523 гады",
+"1164 гадоў",
+"899 гадоў",
+"558 гадоў"
+],
+hint:"Горад заснаваны ў 1503 годзе."
+},
+
+{
+question:"11. З даўніх часоў Смаргонь была славутая сваімі абаранкамі. Пра смаргонскія абаранкі ведала ці не ўся Беларусь. Некалі ў Смаргоні іх пяклі ледзь не ў кожнай хаце. Вядомы вучоны У. Пахлебкін, аўтар шматлікіх кніг па кулінарыі, лічыць, што Смаргонь – радзіма абаранкаў. А ці ведаеце вы, калі ўпершыню быў праведзены фестываль “Смаргонскія абаранкі”??",
+image:"bar.png",
+correct:"16 верасня 2017 г",
+options:[
+"7 лістапада 2020 г.",
+"3 чэрвеня 2012",
+"16 верасня 2017 г.",
+"8 сакавіка 2001г.",
+"1 жніўня 2014 г.",
+"24 лютага 2018г."
+],
+hint:"Фестываль адбыўся ў 2017 годзе."
+},
+
+{
+question:"12. Далей на вул. Танкістаў звычайны будынак савецкай эпохі Якая страчаная спадчына знаходзілася тут да 1967г??",
+image:"https://avatars.mds.yandex.net/get-altay/1666174/2a0000017042ecae687595a253bfe606f494/orig",
+correct:"царква",
+options:[
+"Ратуша",
+"Царква",
+"Вакзал",
+"Замак",
+"Клуб",
+"Школа"
+],
+hint:"Рэлігійны будынак."
+},
+
+{
+question:"13. Якія цукеркі вы б маглі паспрабаваць у цукерні Шульмана?",
+image:"https://smorgon.org/photos/_data/i/upload/2017/06/11/20170611123021-2184a2e9-me.jpg",
+correct:"Апельсінавыя, імбірныя, чарнасліўныя",
+options:[
+"Малочныя, карамельныя,ірыс",
+"Апельсінавыя, імбірныя, чарнасліўныя",
+"Арэхавыя, мятныя, шакаладныя",
+"Труфелі, нуга, мармелад"
+],
+hint:"У адказе 2 цукеркі жоўтыя, а трэцяя - чорная."
+},
+
+{
+question:"14. Мы на цэнтральнай плошчы горада, дзе знаходзіўся помнік правадыру сусветнай рэвалюцыі. Назавіце яго прозвішча і псеўданім.",
+image:"https://www.holiday.by/files/sights/f2dee3282eaca3b5669e8bd329d8d9cd-orig-thumb-780x1500.jpg",
+correct:"Ульянаў - Ленін",
+options:[
+"Джугашвілі - Сталін",
+"Бранштэйн - Троцкі",
+"Ульянаў - Ленін",
+"Пяшкоў - Горкі"
+],
+hint:"Правадыр сусветнай рэвалюцыі."
+},
+
+{
+question:"15. Касцёл Міхаіла Архангела - помнік Рэнесансу. А побач- Хрысціянскі адукацыйны цэнтр імя Яна Боска. Як выкарыстоўвалі гэты архітэкурны помнік у савецкі час?",
+image:"tsia.png",
+correct:"дом культуры",
+options:[
+"Музей",
+"Дом культуры",
+"Школа",
+"Склад",
+"Магазін",
+"Клуб"
+],
+hint:"Там праводзілі культурныя мерапрыемствы."
+},
+
+{
+question:"16. Насупраць касцёла па вуліцы Леніна будынак, на якім мемарыяльная дошка? Які ансамбль стварыў у Смаргоні А.А.Дзеруга?",
+image:"https://avatars.mds.yandex.net/i?id=e6a26c851cc8f2e711cc1fd93336adfa_l-5379909-images-thumbs&n=13",
+correct:"цымбальны",
+options:[
+"Харавы",
+"Цымбальны",
+"Аркестр",
+"Народны",
+"Танцавальны",
+"Джазавы"
+],
+hint:"Музычны ансамбль."
+},
+
+{
+question:"17. Накіроўваемся ў гарадскі парк, дзе можна адпачыць, выпіць кавы, зрабіць фотаздымкі. Хто аўтар скульптурнай группы 'Мядзвежая акадэмія'?",
+image:"ts.png",
+correct:"Уладзімір Церабун",
+options:[
+"Янка Купала",
+"Якуб Колас",
+"Уладзімір Церабун",
+"Францішак Багушэвіч"
+],
+hint:"Прозвішча — Церабун."
+},
+
+{
+question:"18. Праз раку (як называецца)- велічны будынак храма. Колькі купалоў на Храме?",
+image:"tsar.png",
+correct:"Р. Оксна, 5 купалоў",
+options:[
+"р. Нёман, 3 купала",
+"р. Бярэзіна, 2 купала",
+"Р. Оксна, 5 купалоў",
+"Р. Сож, 6 купалоў",
+"Р. Дзвіна, 7 купалоў",
+"Р. Гярвятка, 4 купала"
+],
+hint:"Рака — Оксна."
+},
+
+{
+question:"19. Перакладзіце словы 'каханне' на рускую, англійскую, італьянскую мовы. Абавязкова зрабіце групавы фотаздымак каля культурнай кампазіцыі 'Дрэва шчасця'",
+image:"https://avatars.mds.yandex.net/i?id=7c6ecbbe1351dd3a73cf494db14d18a9_l-5222629-images-thumbs&n=13",
+correct:"Любовь, love, amore",
+options:[
+"Αγάπη, სიყვარული, Kärlek",
+"Aşk, Sevgi, Rakkaus",
+"Любовь, love, amore",
+"我爱你, 愛してる, 사랑해"
+],
+hint:"Руская, англійская і італьянская мовы."
+},
+
+{
+question:"20. У 1915 г. горад стаў прыфрантавым і жыхарам была загадана пакінуць яго на працягу 3-х гадзін. А ў горадзе пражывала больш за 16 тыс. чалавек. Жыхары нашага горада сталі бежанцамі, а горад за 2 гады і 5 месяцаў ваенных дзеянняў быў разбураны. Як называлі Смаргонь у 1916 годзе?",
+image:"va.png",
+correct:"мёртвы горад",
+options:[
+"Новы горад",
+"Белы горад",
+"Стары горад",
+"Мёртвы горад",
+"Баранкавы горад",
+"Мядзведжы горад"
+],
+hint:"Сумная гістарычная назва."
+}
+
+];
+
+let currentQuestion = 0;
+let attempts = 0;
+let selectedAnswer = "";
+
+function startQuest(){
+
+    document.getElementById("startScreen").classList.remove("active");
+    document.getElementById("questScreen").classList.add("active");
+
+    loadQuestion();
+}
+
+function loadQuestion(){
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionText").innerText = q.question;
+    document.getElementById("questionImage").src = q.image;
+    const img = document.getElementById("questionImage");
+
+    if(currentQuestion === 1){
+        img.classList.add("big-image");
+    } else {
+        img.classList.remove("big-image");
+}
+
+    document.getElementById("message").innerText = "";
+    document.getElementById("hint").style.display = "none";
+
+    document.getElementById("progress").innerText =
+        `Пытанне ${currentQuestion + 1} з ${questions.length}`;
+
+    attempts = 0;
+    selectedAnswer = "";
+
+    const answersContainer =
+        document.getElementById("answersContainer");
+
+    answersContainer.innerHTML = "";
+
+    const submitBtn =
+        document.getElementById("submitBtn");
+
+    if(q.buttonOnly){
+
+        submitBtn.style.display = "none";
+
+        const nextBtn = document.createElement("button");
+
+        nextBtn.className = "next-btn";
+        nextBtn.innerText = "Далей!";
+
+        nextBtn.onclick = function(){
+
+            currentQuestion++;
+
+            if(currentQuestion >= questions.length){
+
+                document.getElementById("questScreen")
+                    .classList.remove("active");
+
+                document.getElementById("finalScreen")
+                    .classList.add("active");
+
+            }else{
+                loadQuestion();
+            }
+
+        };
+
+        answersContainer.appendChild(nextBtn);
+
+    }else{
+
+        submitBtn.style.display = "inline-block";
+
+        q.options.forEach(option => {
+
+            const btn = document.createElement("button");
+
+            btn.className = "answer-option";
+            btn.innerText = option;
+
+            btn.onclick = function(){
+
+                selectedAnswer = option;
+
+                document.querySelectorAll(".answer-option")
+                    .forEach(el => el.classList.remove("selected"));
+
+                btn.classList.add("selected");
+            };
+
+            answersContainer.appendChild(btn);
+
+        });
+
+    }
+
+}
+
+function normalize(text){
+
+    return text
+        .toLowerCase()
+        .replace(/[.,!?]/g,'')
+        .trim();
+
+}
+
+function checkAnswer(){
+
+    const q = questions[currentQuestion];
+
+    if(normalize(selectedAnswer) === normalize(q.correct)){
+
+        currentQuestion++;
+
+        if(currentQuestion >= questions.length){
+
+            document.getElementById("questScreen")
+                .classList.remove("active");
+
+            document.getElementById("finalScreen")
+                .classList.add("active");
+
+        }else{
+            loadQuestion();
+        }
+
+    }else{
+
+        attempts++;
+
+        document.getElementById("message").innerText =
+            "паспрабуйце яшчэ раз!";
+
+        if(attempts >= 3){
+
+            document.getElementById("hint").style.display = "block";
+
+            document.getElementById("hint").innerText =
+                "Падказка: " + q.hint;
+
+        }
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
